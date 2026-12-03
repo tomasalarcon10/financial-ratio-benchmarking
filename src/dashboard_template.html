@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Financial ratio benchmarking</title><script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>body{margin:0;background:#F7F8FB;color:#1F2430;font-family:Calibri,"Segoe UI",Arial,sans-serif}header{background:#1E2761;color:#fff;padding:22px 32px}header h1{margin:0;font-family:Cambria,Georgia,serif;font-size:28px}header p{margin:6px 0 0;color:#CADCFC;font-size:14px;max-width:1150px}
+.bar{display:flex;gap:14px;align-items:end;padding:16px 32px 0;flex-wrap:wrap}.bar label{font-size:13px;color:#5B6475;display:block;margin-bottom:4px}select{font:inherit;padding:6px;min-width:260px}
+.wrap{padding:14px 32px 30px;display:grid;grid-template-columns:1.15fr 1fr;gap:16px}.card{background:#fff;border:1px solid #E3E7EE;border-radius:10px;padding:16px}.full{grid-column:1 / span 2}
+.kp{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.k .v{font-family:Cambria,Georgia,serif;font-size:24px;font-weight:700;color:#1E2761}.k .s{color:#5B6475;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:13px}th{background:#1E2761;color:#fff;text-align:right;padding:6px 8px;font-weight:600}th:first-child,td:first-child{text-align:left}td{padding:5px 8px;border-bottom:1px solid #EEF0F4;text-align:right}
+td.fam{color:#5B6475;font-size:12px;text-align:left}.good{color:#1E7F5C;font-weight:700}.bad{color:#B3412E;font-weight:700}.note{color:#5B6475;font-size:12px;margin-top:8px}.seg{display:flex;gap:0}.seg button{font:inherit;padding:6px 12px;border:1px solid #1E2761;background:#fff;color:#1E2761;cursor:pointer}.seg button.on{background:#1E2761;color:#fff}</style></head><body>
+<header><h1>How does a company compare with its peers?</h1><p>Margins, liquidity, leverage and returns for 82 companies, fiscal year 2025, from annual statements checked against SEC filings. Pick a company and a peer set: every percentile, score and the ROE split are recomputed in the page.</p></header>
+<div class="bar"><div><label>Company</label><select id="sel"></select></div><div><label>Compare against</label><div class="seg"><button id="m-group" class="on">Its peer group</button><button id="m-all">All 82 companies</button></div></div></div>
+<div class="wrap"><div class="card full kp" id="kp"></div>
+<div class="card"><div id="score" style="height:520px"></div></div>
+<div class="card"><div id="gap" style="height:300px"></div><div id="peers" style="height:210px"></div></div>
+<div class="card full"><table id="tab"></table><p class="note">Score = percentile rank among the peers (excluding the company), flipped where lower is better. Banks, insurers and holding companies are only compared on net margin, ROE, ROA, asset turnover and equity multiplier. At least three peers are needed.</p></div></div>
+<script>
+const D = __DATA__;
+const $ = id => document.getElementById(id), K = Object.keys(D.ratios), FAM = ["margins", "liquidity", "leverage", "returns"];
+const isPct = k => D.ratios[k].family === "margins" || k === "roe" || k === "roa";
+const fmt = (k, v) => v == null ? "–" : isPct(k) ? (v * 100).toFixed(1) + "%" : v.toFixed(2) + "x";
+function median(a) { const s = [...a].sort((x, y) => x - y), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; }
+function pctInc(a, q) { const s = [...a].sort((x, y) => x - y), h = (s.length - 1) * q, lo = Math.floor(h); return lo + 1 < s.length ? s[lo] + (h - lo) * (s[lo + 1] - s[lo]) : s[lo]; }
+function rank(x, P) { let b = 0, e = 0; for (const v of P) { if (v < x) b++; else if (v === x) e++; } return (b + 0.5 * e) / P.length; }
+const okFor = (row, k) => row.l !== "financial" || D.ratios[k].financial;
+function bench(r, peers) {
+  const out = {};
+  for (const k of K) {
+    const x = r.r[k], ok = okFor(r, k), P = peers.filter(p => p.r[k] != null && okFor(p, k)).map(p => p.r[k]);
+    if (x == null || !ok || P.length < D.min_peers) { out[k] = {value: ok ? x : null, n_peers: P.length, applies: false}; continue; }
+    const pr = rank(x, P);
+    out[k] = {value: x, n_peers: P.length, applies: true, median: median(P), p25: pctInc(P, 0.25), p75: pctInc(P, 0.75), pct: pr, score: D.ratios[k].higher_is_better ? pr : 1 - pr};
+  }
+  const fs = {};
+  for (const f of FAM) { const s = K.filter(k => out[k].applies && D.ratios[k].family === f).map(k => out[k].score); fs[f] = s.length ? s.reduce((a, b) => a + b, 0) / s.length : null; }
+  const have = Object.values(fs).filter(v => v != null);
+  return {b: out, fs, score: have.length ? have.reduce((a, b) => a + b, 0) / have.length : null};
+}
+function roeGap(b) {
+  const dk = ["net_margin", "asset_turnover", "equity_multiplier"];
+  if (!dk.every(k => b[k].applies) || !b.roe.applies) return {status: "n/a"};
+  const c = {}, m = {}; for (const k of dk) { c[k] = b[k].value; m[k] = b[k].median; }
+  if (Math.min(...Object.values(c), ...Object.values(m)) <= 0) return {status: "n/a"};
+  const rc = c.net_margin * c.asset_turnover * c.equity_multiplier, rb = m.net_margin * m.asset_turnover * m.equity_multiplier;
+  const lg = {}; let L = 0; for (const k of dk) { lg[k] = Math.log(c[k] / m[k]); L += lg[k]; }
+  const pts = {}; for (const k of dk) pts[k] = Math.abs(L) > 1e-12 ? (rc - rb) * lg[k] / L : 0;
+  return {status: "ok", roe: rc, benchmark_roe: rb, points: pts};
+}
+const peersOf = (r, mode) => D.rows.filter(p => p.t !== r.t && (mode === "all" || p.g === r.g));
+let mode = "group";
+for (const r of [...D.rows].sort((a, b) => a.g.localeCompare(b.g) || a.n.localeCompare(b.n))) { const o = document.createElement("option"); o.value = r.t; o.textContent = `${r.n} (${r.t}) · ${r.g}`; $("sel").appendChild(o); }
+$("sel").value = D.featured;
+function render() {
+  const r = D.rows.find(x => x.t === $("sel").value), P = peersOf(r, mode), B = bench(r, P), G = roeGap(B.b);
+  const all = D.rows.filter(x => mode === "all" || x.g === r.g).map(x => ({t: x.t, s: bench(x, peersOf(x, mode)).score})).filter(x => x.s != null).sort((a, b) => b.s - a.s);
+  const pos = all.findIndex(x => x.t === r.t) + 1, famS = FAM.filter(f => B.fs[f] != null).sort((a, b) => B.fs[b] - B.fs[a]);
+  const pc = v => v == null ? "–" : (v * 100).toFixed(0) + "%";
+  $("kp").innerHTML = [["Overall score", pc(B.score), `rank ${pos} of ${all.length} ${mode === "all" ? "in the universe" : "in " + r.g}`], ["ROE", fmt("roe", r.r.roe), B.b.roe.applies ? "peer median " + fmt("roe", B.b.roe.median) : "no peer comparison"],
+    ["Strongest family", famS.length ? famS[0] : "–", famS.length ? pc(B.fs[famS[0]]) : ""], ["Weakest family", famS.length ? famS[famS.length - 1] : "–", famS.length ? pc(B.fs[famS[famS.length - 1]]) : ""],
+    ["SEC check", r.sec == null ? "–" : (r.sec * 100).toFixed(0) + "%", r.sec == null ? "not an SEC filer" : "inputs within 1% of filings"]]
+    .map(([a, b, c]) => `<div class="k"><div class="s">${a}</div><div class="v">${b}</div><div class="s">${c}</div></div>`).join("");
+  const ks = K.filter(k => B.b[k].applies).reverse();
+  Plotly.react("score", [{type: "bar", orientation: "h", y: ks.map(k => D.ratios[k].label), x: ks.map(k => B.b[k].score * 100), marker: {color: ks.map(k => B.b[k].score >= 0.5 ? "#1E7F5C" : "#B3412E")},
+    text: ks.map(k => (B.b[k].score * 100).toFixed(0)), textposition: "outside", cliponaxis: false, hovertext: ks.map(k => `${fmt(k, B.b[k].value)} vs median ${fmt(k, B.b[k].median)}`), hoverinfo: "text"}],
+    {title: {text: `Score per ratio vs ${P.length} peers (50 = middle)`, font: {size: 15}}, xaxis: {range: [0, 110], gridcolor: "#E3E7EE"}, margin: {l: 150, r: 20, t: 40, b: 30},
+     shapes: [{type: "line", x0: 50, x1: 50, y0: -0.5, y1: ks.length - 0.5, line: {color: "#1E2761", dash: "dash"}}], paper_bgcolor: "white", plot_bgcolor: "white"}, {displayModeBar: false});
+  if (G.status === "ok") {
+    const dk = ["net_margin", "asset_turnover", "equity_multiplier"];
+    Plotly.react("gap", [{type: "waterfall", x: ["Peer benchmark", "Margin", "Turnover", "Leverage", r.t], measure: ["absolute", "relative", "relative", "relative", "total"],
+      y: [G.benchmark_roe * 100, ...dk.map(k => G.points[k] * 100), 0], text: [(G.benchmark_roe * 100).toFixed(1) + "%", ...dk.map(k => (G.points[k] * 100 >= 0 ? "+" : "") + (G.points[k] * 100).toFixed(1)), (G.roe * 100).toFixed(1) + "%"],
+      textposition: "outside", increasing: {marker: {color: "#1E7F5C"}}, decreasing: {marker: {color: "#B3412E"}}, totals: {marker: {color: "#1E2761"}}}],
+      {title: {text: "ROE gap to peers (DuPont, points)", font: {size: 15}}, margin: {l: 40, r: 15, t: 40, b: 30}, paper_bgcolor: "white", plot_bgcolor: "white", yaxis: {gridcolor: "#E3E7EE"}}, {displayModeBar: false});
+  } else Plotly.react("gap", [], {title: {text: "ROE split not possible (missing or negative driver)", font: {size: 14}}, xaxis: {visible: false}, yaxis: {visible: false}, paper_bgcolor: "white"}, {displayModeBar: false});
+  const top = all.slice(0, 12);
+  Plotly.react("peers", [{type: "bar", x: top.map(x => x.t), y: top.map(x => x.s * 100), marker: {color: top.map(x => x.t === r.t ? "#C9A227" : "#9AA3B2")}}],
+    {title: {text: "Overall score, top of the peer set", font: {size: 14}}, margin: {l: 35, r: 10, t: 35, b: 40}, paper_bgcolor: "white", plot_bgcolor: "white", yaxis: {range: [0, 100], gridcolor: "#E3E7EE"}}, {displayModeBar: false});
+  let h = "<tr><th>Ratio</th><th>Family</th><th>Company</th><th>Peer 25th</th><th>Peer median</th><th>Peer 75th</th><th>Peers</th><th>Score</th></tr>";
+  for (const k of K) { const b = B.b[k]; h += `<tr><td>${D.ratios[k].label}</td><td class="fam">${D.ratios[k].family}${D.ratios[k].higher_is_better ? "" : " (lower is better)"}</td><td>${fmt(k, b.value)}</td><td>${b.applies ? fmt(k, b.p25) : "–"}</td><td>${b.applies ? fmt(k, b.median) : "–"}</td><td>${b.applies ? fmt(k, b.p75) : "–"}</td><td>${b.n_peers}</td><td class="${b.applies ? (b.score >= 0.5 ? "good" : "bad") : ""}">${b.applies ? (b.score * 100).toFixed(0) : "n/a"}</td></tr>`; }
+  $("tab").innerHTML = h;
+}
+$("sel").addEventListener("input", render);
+for (const m of ["group", "all"]) $("m-" + m).addEventListener("click", () => { mode = m; $("m-group").classList.toggle("on", m === "group"); $("m-all").classList.toggle("on", m === "all"); render(); });
+render(); window.__api = {bench, roeGap, peersOf, rows: D.rows};
+</script></body></html>

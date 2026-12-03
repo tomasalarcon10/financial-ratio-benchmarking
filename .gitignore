@@ -1,0 +1,3 @@
+data/raw/sec/
+__pycache__/
+.pytest_cache/

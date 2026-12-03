@@ -1,0 +1,682 @@
+[
+ {
+  "ticker": "NVDA",
+  "name": "NVIDIA",
+  "country": "United States",
+  "peer_group": "Semiconductors",
+  "layout": "operating",
+  "industry": "Semiconductor"
+ },
+ {
+  "ticker": "INTC",
+  "name": "Intel",
+  "country": "United States",
+  "peer_group": "Semiconductors",
+  "layout": "operating",
+  "industry": "Semiconductor"
+ },
+ {
+  "ticker": "TSM",
+  "name": "TSMC",
+  "country": "Taiwan",
+  "peer_group": "Semiconductors",
+  "layout": "operating",
+  "industry": "Semiconductor"
+ },
+ {
+  "ticker": "005930.KS",
+  "name": "Samsung Electronics",
+  "country": "Korea",
+  "peer_group": "Semiconductors",
+  "layout": "operating",
+  "industry": "Semiconductor"
+ },
+ {
+  "ticker": "000660.KS",
+  "name": "SK Hynix",
+  "country": "Korea",
+  "peer_group": "Semiconductors",
+  "layout": "operating",
+  "industry": "Semiconductor"
+ },
+ {
+  "ticker": "ASML",
+  "name": "ASML",
+  "country": "Netherlands",
+  "peer_group": "Semiconductors",
+  "layout": "operating",
+  "industry": "Semiconductor Equip"
+ },
+ {
+  "ticker": "MSFT",
+  "name": "Microsoft",
+  "country": "United States",
+  "peer_group": "Software, IT services & payment networks",
+  "layout": "operating",
+  "industry": "Software (System & Application)"
+ },
+ {
+  "ticker": "ORCL",
+  "name": "Oracle",
+  "country": "United States",
+  "peer_group": "Software, IT services & payment networks",
+  "layout": "operating",
+  "industry": "Software (System & Application)"
+ },
+ {
+  "ticker": "IBM",
+  "name": "IBM",
+  "country": "United States",
+  "peer_group": "Software, IT services & payment networks",
+  "layout": "operating",
+  "industry": "Computer Services"
+ },
+ {
+  "ticker": "PLTR",
+  "name": "Palantir",
+  "country": "United States",
+  "peer_group": "Software, IT services & payment networks",
+  "layout": "operating",
+  "industry": "Software (System & Application)"
+ },
+ {
+  "ticker": "SAP",
+  "name": "SAP",
+  "country": "Germany",
+  "peer_group": "Software, IT services & payment networks",
+  "layout": "operating",
+  "industry": "Software (System & Application)"
+ },
+ {
+  "ticker": "TCS.NS",
+  "name": "Tata Consultancy Services",
+  "country": "India",
+  "peer_group": "Software, IT services & payment networks",
+  "layout": "operating",
+  "industry": "Computer Services"
+ },
+ {
+  "ticker": "V",
+  "name": "Visa",
+  "country": "United States",
+  "peer_group": "Software, IT services & payment networks",
+  "layout": "operating",
+  "industry": "Financial Svcs. (Non-bank & Insurance)"
+ },
+ {
+  "ticker": "MA",
+  "name": "Mastercard",
+  "country": "United States",
+  "peer_group": "Software, IT services & payment networks",
+  "layout": "operating",
+  "industry": "Financial Svcs. (Non-bank & Insurance)"
+ },
+ {
+  "ticker": "GOOGL",
+  "name": "Alphabet",
+  "country": "United States",
+  "peer_group": "Internet platforms",
+  "layout": "operating",
+  "industry": "Software (Internet)"
+ },
+ {
+  "ticker": "META",
+  "name": "Meta Platforms",
+  "country": "United States",
+  "peer_group": "Internet platforms",
+  "layout": "operating",
+  "industry": "Software (Internet)"
+ },
+ {
+  "ticker": "AMZN",
+  "name": "Amazon",
+  "country": "United States",
+  "peer_group": "Internet platforms",
+  "layout": "operating",
+  "industry": "Retail (General)"
+ },
+ {
+  "ticker": "NFLX",
+  "name": "Netflix",
+  "country": "United States",
+  "peer_group": "Internet platforms",
+  "layout": "operating",
+  "industry": "Entertainment"
+ },
+ {
+  "ticker": "SPOT",
+  "name": "Spotify",
+  "country": "Sweden",
+  "peer_group": "Internet platforms",
+  "layout": "operating",
+  "industry": "Software (Entertainment)"
+ },
+ {
+  "ticker": "0700.HK",
+  "name": "Tencent",
+  "country": "China",
+  "peer_group": "Internet platforms",
+  "layout": "operating",
+  "industry": "Software (Internet)"
+ },
+ {
+  "ticker": "BABA",
+  "name": "Alibaba",
+  "country": "China",
+  "peer_group": "Internet platforms",
+  "layout": "operating",
+  "industry": "Retail (General)"
+ },
+ {
+  "ticker": "PDD",
+  "name": "PDD Holdings",
+  "country": "China",
+  "peer_group": "Internet platforms",
+  "layout": "operating",
+  "industry": "Retail (General)"
+ },
+ {
+  "ticker": "MELI",
+  "name": "MercadoLibre",
+  "country": "Brazil",
+  "peer_group": "Internet platforms",
+  "layout": "operating",
+  "industry": "Retail (General)"
+ },
+ {
+  "ticker": "AAPL",
+  "name": "Apple",
+  "country": "United States",
+  "peer_group": "Consumer brands, autos & devices",
+  "layout": "operating",
+  "industry": "Computers/Peripherals"
+ },
+ {
+  "ticker": "SONY",
+  "name": "Sony",
+  "country": "Japan",
+  "peer_group": "Consumer brands, autos & devices",
+  "layout": "operating",
+  "industry": "Electronics (Consumer & Office)"
+ },
+ {
+  "ticker": "TSLA",
+  "name": "Tesla",
+  "country": "United States",
+  "peer_group": "Consumer brands, autos & devices",
+  "layout": "operating",
+  "industry": "Auto & Truck"
+ },
+ {
+  "ticker": "TM",
+  "name": "Toyota",
+  "country": "Japan",
+  "peer_group": "Consumer brands, autos & devices",
+  "layout": "operating",
+  "industry": "Auto & Truck"
+ },
+ {
+  "ticker": "RACE",
+  "name": "Ferrari",
+  "country": "Italy",
+  "peer_group": "Consumer brands, autos & devices",
+  "layout": "operating",
+  "industry": "Auto & Truck"
+ },
+ {
+  "ticker": "ITX.MC",
+  "name": "Inditex",
+  "country": "Spain",
+  "peer_group": "Consumer brands, autos & devices",
+  "layout": "operating",
+  "industry": "Retail (Special Lines)"
+ },
+ {
+  "ticker": "MC.PA",
+  "name": "LVMH",
+  "country": "France",
+  "peer_group": "Consumer brands, autos & devices",
+  "layout": "operating",
+  "industry": "Apparel"
+ },
+ {
+  "ticker": "DIS",
+  "name": "Walt Disney",
+  "country": "United States",
+  "peer_group": "Consumer brands, autos & devices",
+  "layout": "operating",
+  "industry": "Entertainment"
+ },
+ {
+  "ticker": "PFE",
+  "name": "Pfizer",
+  "country": "United States",
+  "peer_group": "Pharma & consumer staples",
+  "layout": "operating",
+  "industry": "Drugs (Pharmaceutical)"
+ },
+ {
+  "ticker": "AZN",
+  "name": "AstraZeneca",
+  "country": "United Kingdom",
+  "peer_group": "Pharma & consumer staples",
+  "layout": "operating",
+  "industry": "Drugs (Pharmaceutical)"
+ },
+ {
+  "ticker": "NVS",
+  "name": "Novartis",
+  "country": "Switzerland",
+  "peer_group": "Pharma & consumer staples",
+  "layout": "operating",
+  "industry": "Drugs (Pharmaceutical)"
+ },
+ {
+  "ticker": "NVO",
+  "name": "Novo Nordisk",
+  "country": "Denmark",
+  "peer_group": "Pharma & consumer staples",
+  "layout": "operating",
+  "industry": "Drugs (Pharmaceutical)"
+ },
+ {
+  "ticker": "KO",
+  "name": "Coca-Cola",
+  "country": "United States",
+  "peer_group": "Pharma & consumer staples",
+  "layout": "operating",
+  "industry": "Beverage (Soft)"
+ },
+ {
+  "ticker": "OR.PA",
+  "name": "L'Oreal",
+  "country": "France",
+  "peer_group": "Pharma & consumer staples",
+  "layout": "operating",
+  "industry": "Household Products"
+ },
+ {
+  "ticker": "XOM",
+  "name": "Exxon Mobil",
+  "country": "United States",
+  "peer_group": "Energy & materials",
+  "layout": "operating",
+  "industry": "Oil/Gas (Integrated)"
+ },
+ {
+  "ticker": "CVX",
+  "name": "Chevron",
+  "country": "United States",
+  "peer_group": "Energy & materials",
+  "layout": "operating",
+  "industry": "Oil/Gas (Integrated)"
+ },
+ {
+  "ticker": "PBR",
+  "name": "Petrobras",
+  "country": "Brazil",
+  "peer_group": "Energy & materials",
+  "layout": "operating",
+  "industry": "Oil/Gas (Integrated)"
+ },
+ {
+  "ticker": "EC",
+  "name": "Ecopetrol",
+  "country": "Colombia",
+  "peer_group": "Energy & materials",
+  "layout": "operating",
+  "industry": "Oil/Gas (Integrated)"
+ },
+ {
+  "ticker": "SHEL",
+  "name": "Shell",
+  "country": "United Kingdom",
+  "peer_group": "Energy & materials",
+  "layout": "operating",
+  "industry": "Oil/Gas (Integrated)"
+ },
+ {
+  "ticker": "TTE",
+  "name": "TotalEnergies",
+  "country": "France",
+  "peer_group": "Energy & materials",
+  "layout": "operating",
+  "industry": "Oil/Gas (Integrated)"
+ },
+ {
+  "ticker": "BP",
+  "name": "BP",
+  "country": "United Kingdom",
+  "peer_group": "Energy & materials",
+  "layout": "operating",
+  "industry": "Oil/Gas (Integrated)"
+ },
+ {
+  "ticker": "2222.SR",
+  "name": "Saudi Aramco",
+  "country": "Saudi Arabia",
+  "peer_group": "Energy & materials",
+  "layout": "operating",
+  "industry": "Oil/Gas (Integrated)"
+ },
+ {
+  "ticker": "0857.HK",
+  "name": "PetroChina",
+  "country": "China",
+  "peer_group": "Energy & materials",
+  "layout": "operating",
+  "industry": "Oil/Gas (Integrated)"
+ },
+ {
+  "ticker": "RELIANCE.NS",
+  "name": "Reliance Industries",
+  "country": "India",
+  "peer_group": "Energy & materials",
+  "layout": "operating",
+  "industry": "Oil/Gas (Integrated)"
+ },
+ {
+  "ticker": "BHP",
+  "name": "BHP Group",
+  "country": "Australia",
+  "peer_group": "Energy & materials",
+  "layout": "operating",
+  "industry": "Metals & Mining"
+ },
+ {
+  "ticker": "VALE",
+  "name": "Vale",
+  "country": "Brazil",
+  "peer_group": "Energy & materials",
+  "layout": "operating",
+  "industry": "Metals & Mining"
+ },
+ {
+  "ticker": "2010.SR",
+  "name": "SABIC",
+  "country": "Saudi Arabia",
+  "peer_group": "Energy & materials",
+  "layout": "operating",
+  "industry": "Chemical (Basic)"
+ },
+ {
+  "ticker": "GE",
+  "name": "GE Aerospace",
+  "country": "United States",
+  "peer_group": "Industrials, telecom & infrastructure",
+  "layout": "operating",
+  "industry": "Aerospace/Defense"
+ },
+ {
+  "ticker": "SIE.DE",
+  "name": "Siemens",
+  "country": "Germany",
+  "peer_group": "Industrials, telecom & infrastructure",
+  "layout": "operating",
+  "industry": "Electrical Equipment"
+ },
+ {
+  "ticker": "AIR.PA",
+  "name": "Airbus",
+  "country": "France",
+  "peer_group": "Industrials, telecom & infrastructure",
+  "layout": "operating",
+  "industry": "Aerospace/Defense"
+ },
+ {
+  "ticker": "AMX",
+  "name": "America Movil",
+  "country": "Mexico",
+  "peer_group": "Industrials, telecom & infrastructure",
+  "layout": "operating",
+  "industry": "Telecom (Wireless)"
+ },
+ {
+  "ticker": "7010.SR",
+  "name": "Saudi Telecom (stc)",
+  "country": "Saudi Arabia",
+  "peer_group": "Industrials, telecom & infrastructure",
+  "layout": "operating",
+  "industry": "Telecom. Services"
+ },
+ {
+  "ticker": "EAND.AE",
+  "name": "e& (Emirates Telecommunications)",
+  "country": "United Arab Emirates",
+  "peer_group": "Industrials, telecom & infrastructure",
+  "layout": "operating",
+  "industry": "n/a"
+ },
+ {
+  "ticker": "2082.SR",
+  "name": "ACWA Power",
+  "country": "Saudi Arabia",
+  "peer_group": "Industrials, telecom & infrastructure",
+  "layout": "operating",
+  "industry": "Power"
+ },
+ {
+  "ticker": "EMAAR.AE",
+  "name": "Emaar Properties",
+  "country": "United Arab Emirates",
+  "peer_group": "Industrials, telecom & infrastructure",
+  "layout": "operating",
+  "industry": "Real Estate (Development)"
+ },
+ {
+  "ticker": "IHC.AE",
+  "name": "International Holding Company",
+  "country": "United Arab Emirates",
+  "peer_group": "Industrials, telecom & infrastructure",
+  "layout": "operating",
+  "industry": "n/a"
+ },
+ {
+  "ticker": "AXP",
+  "name": "American Express",
+  "country": "United States",
+  "peer_group": "Capital markets, insurance & holding cos.",
+  "layout": "financial",
+  "industry": "Bank (Money Center)"
+ },
+ {
+  "ticker": "NU",
+  "name": "Nu Holdings",
+  "country": "Brazil",
+  "peer_group": "Capital markets, insurance & holding cos.",
+  "layout": "financial",
+  "industry": "Bank (Money Center)"
+ },
+ {
+  "ticker": "GS",
+  "name": "Goldman Sachs",
+  "country": "United States",
+  "peer_group": "Capital markets, insurance & holding cos.",
+  "layout": "financial",
+  "industry": "Brokerage & Investment Banking"
+ },
+ {
+  "ticker": "MS",
+  "name": "Morgan Stanley",
+  "country": "United States",
+  "peer_group": "Capital markets, insurance & holding cos.",
+  "layout": "financial",
+  "industry": "Brokerage & Investment Banking"
+ },
+ {
+  "ticker": "BRK-A",
+  "name": "Berkshire Hathaway",
+  "country": "United States",
+  "peer_group": "Capital markets, insurance & holding cos.",
+  "layout": "financial",
+  "industry": "Insurance (Prop/Cas.)"
+ },
+ {
+  "ticker": "ALV.DE",
+  "name": "Allianz",
+  "country": "Germany",
+  "peer_group": "Capital markets, insurance & holding cos.",
+  "layout": "financial",
+  "industry": "Insurance (General)"
+ },
+ {
+  "ticker": "9984.T",
+  "name": "SoftBank Group",
+  "country": "Japan",
+  "peer_group": "Capital markets, insurance & holding cos.",
+  "layout": "financial",
+  "industry": "Investments & Asset Management"
+ },
+ {
+  "ticker": "JPM",
+  "name": "JPMorgan Chase",
+  "country": "United States",
+  "peer_group": "Banks",
+  "layout": "financial",
+  "industry": "Bank (Money Center)"
+ },
+ {
+  "ticker": "C",
+  "name": "Citigroup",
+  "country": "United States",
+  "peer_group": "Banks",
+  "layout": "financial",
+  "industry": "Bank (Money Center)"
+ },
+ {
+  "ticker": "WFC",
+  "name": "Wells Fargo",
+  "country": "United States",
+  "peer_group": "Banks",
+  "layout": "financial",
+  "industry": "Bank (Money Center)"
+ },
+ {
+  "ticker": "BAC",
+  "name": "Bank of America",
+  "country": "United States",
+  "peer_group": "Banks",
+  "layout": "financial",
+  "industry": "Bank (Money Center)"
+ },
+ {
+  "ticker": "CIB",
+  "name": "Grupo Cibest (Bancolombia)",
+  "country": "Colombia",
+  "peer_group": "Banks",
+  "layout": "financial",
+  "industry": "Bank (Money Center)"
+ },
+ {
+  "ticker": "AVAL",
+  "name": "Grupo Aval",
+  "country": "Colombia",
+  "peer_group": "Banks",
+  "layout": "financial",
+  "industry": "Bank (Money Center)"
+ },
+ {
+  "ticker": "HSBC",
+  "name": "HSBC",
+  "country": "United Kingdom",
+  "peer_group": "Banks",
+  "layout": "financial",
+  "industry": "Bank (Money Center)"
+ },
+ {
+  "ticker": "SAN",
+  "name": "Banco Santander",
+  "country": "Spain",
+  "peer_group": "Banks",
+  "layout": "financial",
+  "industry": "Bank (Money Center)"
+ },
+ {
+  "ticker": "BBVA",
+  "name": "BBVA",
+  "country": "Spain",
+  "peer_group": "Banks",
+  "layout": "financial",
+  "industry": "Bank (Money Center)"
+ },
+ {
+  "ticker": "1180.SR",
+  "name": "Saudi National Bank",
+  "country": "Saudi Arabia",
+  "peer_group": "Banks",
+  "layout": "financial",
+  "industry": "Bank (Money Center)"
+ },
+ {
+  "ticker": "EMIRATESNBD.AE",
+  "name": "Emirates NBD",
+  "country": "United Arab Emirates",
+  "peer_group": "Banks",
+  "layout": "financial",
+  "industry": "Bank (Money Center)"
+ },
+ {
+  "ticker": "FAB.AE",
+  "name": "First Abu Dhabi Bank",
+  "country": "United Arab Emirates",
+  "peer_group": "Banks",
+  "layout": "financial",
+  "industry": "n/a"
+ },
+ {
+  "ticker": "QNBK.QA",
+  "name": "Qatar National Bank",
+  "country": "Qatar",
+  "peer_group": "Banks",
+  "layout": "financial",
+  "industry": "Bank (Money Center)"
+ },
+ {
+  "ticker": "1120.SR",
+  "name": "Al Rajhi Bank",
+  "country": "Saudi Arabia",
+  "peer_group": "Banks",
+  "layout": "financial",
+  "industry": "Bank (Money Center)"
+ },
+ {
+  "ticker": "MUFG",
+  "name": "Mitsubishi UFJ Financial",
+  "country": "Japan",
+  "peer_group": "Banks",
+  "layout": "financial",
+  "industry": "Bank (Money Center)"
+ },
+ {
+  "ticker": "1398.HK",
+  "name": "ICBC",
+  "country": "China",
+  "peer_group": "Banks",
+  "layout": "financial",
+  "industry": "Bank (Money Center)"
+ },
+ {
+  "ticker": "D05.SI",
+  "name": "DBS Group",
+  "country": "Singapore",
+  "peer_group": "Banks",
+  "layout": "financial",
+  "industry": "Bank (Money Center)"
+ },
+ {
+  "ticker": "CBA.AX",
+  "name": "Commonwealth Bank of Australia",
+  "country": "Australia",
+  "peer_group": "Banks",
+  "layout": "financial",
+  "industry": "Bank (Money Center)"
+ },
+ {
+  "ticker": "HDB",
+  "name": "HDFC Bank",
+  "country": "India",
+  "peer_group": "Banks",
+  "layout": "financial",
+  "industry": "Bank (Money Center)"
+ }
+]
